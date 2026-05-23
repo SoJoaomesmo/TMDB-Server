@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+
+    <title>TMDB SERVER</title>
+
+    <!-- TailWind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet" href="/style.css" />
+
+    <!-- Fonte Poppins -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+
+  <body
+    class="bg-[#032541] text-white min-h-screen font-[Poppins] overflow-x-hidden"
+  >
+    <!-- Background glow -->
+    <div class="bg-glow"></div>
+
+    <header class="text-center py-12 px-5">
+      <h1
+        class="text-5xl md:text-6xl font-bold bg-gradient-to-r from-[#01B4E4] to-[#90CEA1] bg-clip-text text-transparent tracking-wide"
+      >
+        TMDB SERVER
+      </h1>
+
+      <p class="text-gray-300 mt-3 text-lg">Filmes, séries e artistas</p>
+    </header>
+
+    <!-- Input -->
+    <section
+      class="flex flex-col md:flex-row items-center justify-center gap-4 px-5 mb-14"
+    >
+      <input
+        type="text"
+        id="input"
+        placeholder="Digite o título..."
+        class="w-full md:w-[420px] px-5 py-4 rounded-2xl bg-[#0d3557] border border-[#01B4E4]/30 outline-none focus:border-[#90CEA1] transition text-white placeholder:text-gray-400 shadow-lg"
+      />
+
+      <button
+        id="inputButton"
+        class="px-8 py-4 rounded-2xl bg-gradient-to-r from-[#01B4E4] to-[#90CEA1] text-[#032541] font-bold hover:scale-105 hover:shadow-[0_0_25px_rgba(1,180,228,0.6)] transition duration-300"
+      >
+        Buscar
+      </button>
+    </section>
+
+    <!-- Resultados -->
+    {{movie}}
+
+    <script src="/script.js"></script>
+  </body>
+</html>

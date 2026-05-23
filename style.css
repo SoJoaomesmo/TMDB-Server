@@ -1,0 +1,183 @@
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(1, 180, 228, 0.12), transparent),
+    radial-gradient(
+      circle at bottom right,
+      rgba(144, 206, 161, 0.12),
+      transparent
+    ),
+    #032541;
+}
+
+/* ERRO */
+
+.max-w-md {
+  justify-content: center;
+  justify-self: center;
+}
+
+/* BG GLOW */
+
+.bg-glow {
+  position: fixed;
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(1, 180, 228, 0.18), transparent 70%);
+
+  top: -200px;
+  left: -200px;
+
+  z-index: -1;
+
+  animation: pulseGlow 6s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+}
+
+/* GRID */
+
+.container {
+  max-width: 100%;
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+
+  gap: 28px;
+}
+
+/* CARD */
+
+.container > div {
+  width: 260px;
+  background: rgba(255, 255, 255, 0.05);
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 24px;
+
+  overflow: hidden;
+
+  backdrop-filter: blur(10px);
+
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border 0.35s ease;
+
+  animation: fadeUp 0.7s ease;
+}
+
+/* HOVER */
+
+.container > div:hover {
+  transform: translateY(-10px) scale(1.02);
+
+  border: 1px solid rgba(1, 180, 228, 0.5);
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.4),
+    0 0 25px rgba(1, 180, 228, 0.25);
+}
+
+/* TITULO */
+
+.container > div {
+  color: white;
+
+  font-size: 1.05rem;
+
+  font-weight: 600;
+
+  text-align: center;
+
+  padding: 18px;
+}
+
+/* LINK */
+
+.container a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  text-decoration: none;
+}
+
+/* POSTERS */
+
+.container img {
+  width: 220px;
+  height: 330px;
+
+  object-fit: cover;
+
+  border-radius: 18px;
+
+  margin-top: 15px;
+
+  transition:
+    transform 0.4s ease,
+    filter 0.4s ease;
+}
+
+/* HOVER POSTER */
+
+.container img:hover {
+  transform: scale(1.05);
+
+  filter: brightness(1.08) saturate(1.1);
+}
+
+/* ANIMAÇÃO */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+
+  .container img {
+    width: 200px;
+    height: 300px;
+  }
+}
