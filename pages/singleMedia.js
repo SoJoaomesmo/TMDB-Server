@@ -14,7 +14,7 @@ function singleMedia(html, response, movie) {
   // Varia de filme pra ator/série
   let name;
   let type;
-  if (movie["name"]) {
+  if (movie["name"] && !movie["status"]) {
     name = movie["name"];
     type = "person";
   } else if (movie["title"]) {
